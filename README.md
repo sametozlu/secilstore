@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Seçil Collections – Çalıştırma Rehberi
 
-## Getting Started
+### Gereksinimler
+- Node 18+
+- npm 9+
 
-First, run the development server:
-
+### Kurulum
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uygulama varsayılan olarak [http://localhost:3000](http://localhost:3000) adresinde çalışır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Ortam Değişkenleri
+Aşağıdaki değişkenleri `.env.local` dosyanıza ekleyin:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXTAUTH_SECRET=replace-with-a-random-secret
+NEXTAUTH_URL=http://localhost:3000
+NEXT_PUBLIC_API_BASE=/api
+# Opsiyonel: mock auth servisine header ile token göndermek isterseniz
+AUTH_FORWARD_TOKEN=
+```
 
-## Learn More
+`NEXT_PUBLIC_API_BASE` tanımlanmazsa uygulama yerel mock API’yi (`/api`) kullanır.
 
-To learn more about Next.js, take a look at the following resources:
+### Docker ile Çalıştırma
+Geliştirme için:
+```bash
+docker compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Production benzeri çalıştırma:
+```bash
+docker build -t secil-collections .
+docker run -p 3000:3000 --env-file .env.local secil-collections
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Özellikler
+- NextAuth ile kimlik doğrulama (mock API üzerinden)
+- Koleksiyon listesi ve düzenleme ekranı (sürükle-bırak)
+- Yerel mock API: `src/app/api/*`
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Postman
+`SecilStore Frontend Case Study.postman_collection.json` dosyasında örnek istekler bulunur.
